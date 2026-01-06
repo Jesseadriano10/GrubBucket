@@ -1,4 +1,4 @@
-# Restaurant Picker 🍽️
+# GrubBucket 🍽️
 
 A social restaurant picker app built with Nuxt 4 and Supabase. Create groups with friends, search restaurants by location, and let the spinner decide where to eat!
 
