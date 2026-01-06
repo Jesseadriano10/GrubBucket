@@ -1,46 +1,57 @@
-# Nuxt Starter Template
+# Restaurant Picker 🍽️
 
-[![Nuxt UI](https://img.shields.io/badge/Made%20with-Nuxt%20UI-00DC82?logo=nuxt&labelColor=020420)](https://ui.nuxt.com)
+A social restaurant picker app built with Nuxt 4 and Supabase. Create groups with friends, search restaurants by location, and let the spinner decide where to eat!
 
-Use this template to get started with [Nuxt UI](https://ui.nuxt.com) quickly.
+## Features
 
-- [Live demo](https://starter-template.nuxt.dev/)
-- [Documentation](https://ui.nuxt.com/docs/getting-started/installation/nuxt)
+- **Group System** — Create groups and invite friends with shareable codes
+- **Location Search** — Find restaurants by city or within a specific distance
+- **Random Picker** — Spin the carousel to randomly select a restaurant
+- **Pick History** — Track where your group has eaten
 
-<a href="https://starter-template.nuxt.dev/" target="_blank">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://ui.nuxt.com/assets/templates/nuxt/starter-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://ui.nuxt.com/assets/templates/nuxt/starter-light.png">
-    <img alt="Nuxt Starter Template" src="https://ui.nuxt.com/assets/templates/nuxt/starter-light.png">
-  </picture>
-</a>
+## Tech Stack
 
-> The starter template for Vue is on https://github.com/nuxt-ui-templates/starter-vue.
-
-## Quick Start
-
-```bash [Terminal]
-npm create nuxt@latest -- -t github:nuxt-ui-templates/starter
-```
-
-## Deploy your own
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-name=starter&repository-url=https%3A%2F%2Fgithub.com%2Fnuxt-ui-templates%2Fstarter&demo-image=https%3A%2F%2Fui.nuxt.com%2Fassets%2Ftemplates%2Fnuxt%2Fstarter-dark.png&demo-url=https%3A%2F%2Fstarter-template.nuxt.dev%2F&demo-title=Nuxt%20Starter%20Template&demo-description=A%20minimal%20template%20to%20get%20started%20with%20Nuxt%20UI.)
+- [Nuxt 4](https://nuxt.com) — Vue framework with SSR
+- [Nuxt UI](https://ui.nuxt.com) — Component library with Tailwind CSS
+- [Supabase](https://supabase.com) — Authentication & PostgreSQL database
+- [Pinia](https://pinia.vuejs.org) — State management
+- [VueUse](https://vueuse.org) — Utility composables
 
 ## Setup
 
-Make sure to install the dependencies:
+### Prerequisites
+
+- Node.js 18+
+- A [Supabase](https://supabase.com) project
+
+### Environment Variables
+
+Copy `.env.example` to `.env` and add your Supabase credentials:
 
 ```bash
-pnpm install
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_KEY=your-anon-key
 ```
 
-## Development Server
+### Database Setup
+
+Run the SQL migrations in your Supabase SQL Editor:
+
+1. `supabase/migrations/001_initial_schema.sql`
+2. `supabase/migrations/002_row_level_security.sql`
+
+### Install Dependencies
+
+```bash
+npm install
+```
+
+## Development
 
 Start the development server on `http://localhost:3000`:
 
 ```bash
-pnpm dev
+npm run dev
 ```
 
 ## Production
@@ -48,13 +59,15 @@ pnpm dev
 Build the application for production:
 
 ```bash
-pnpm build
+npm run build
 ```
 
-Locally preview production build:
+Preview production build locally:
 
 ```bash
-pnpm preview
+npm run preview
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+## License
+
+MIT
