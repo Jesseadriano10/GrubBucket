@@ -1,4 +1,6 @@
 <script setup>
+const user = useSupabaseUser()
+
 useHead({
   meta: [
     { name: 'viewport', content: 'width=device-width, initial-scale=1' }
@@ -11,16 +13,14 @@ useHead({
   }
 })
 
-const title = 'Nuxt Starter Template'
-const description = 'A production-ready starter template powered by Nuxt UI. Build beautiful, accessible, and performant applications in minutes, not hours.'
+const title = 'GrubBucket - Social Restaurant Picker'
+const description = 'Create groups with friends, discover restaurants, and let the spinner decide where to eat! Your social bucket list for dining adventures.'
 
 useSeoMeta({
   title,
   description,
   ogTitle: title,
   ogDescription: description,
-  ogImage: 'https://ui.nuxt.com/assets/templates/nuxt/starter-light.png',
-  twitterImage: 'https://ui.nuxt.com/assets/templates/nuxt/starter-light.png',
   twitterCard: 'summary_large_image'
 })
 </script>
@@ -29,24 +29,47 @@ useSeoMeta({
   <UApp>
     <UHeader>
       <template #left>
-        <NuxtLink to="/">
-          <AppLogo class="w-auto h-6 shrink-0" />
+        <NuxtLink to="/" class="flex items-center gap-2">
+          <span class="text-2xl">🍽️</span>
+          <span class="font-bold text-xl">GrubBucket</span>
         </NuxtLink>
-
-        <TemplateMenu />
       </template>
 
       <template #right>
-        <UColorModeButton />
+        <template v-if="user">
+          <UButton
+            to="/dashboard"
+            variant="ghost"
+            color="neutral"
+          >
+            Dashboard
+          </UButton>
+          <UButton
+            to="/groups"
+            variant="ghost"
+            color="neutral"
+          >
+            My Groups
+          </UButton>
+          <UserMenu />
+        </template>
+        <template v-else>
+          <UButton
+            to="/login"
+            variant="ghost"
+            color="neutral"
+          >
+            Sign In
+          </UButton>
+          <UButton
+            to="/login?tab=signup"
+            color="primary"
+          >
+            Get Started
+          </UButton>
+        </template>
 
-        <UButton
-          to="https://github.com/nuxt-ui-templates/starter"
-          target="_blank"
-          icon="i-simple-icons-github"
-          aria-label="GitHub"
-          color="neutral"
-          variant="ghost"
-        />
+        <UColorModeButton />
       </template>
     </UHeader>
 
@@ -54,24 +77,17 @@ useSeoMeta({
       <NuxtPage />
     </UMain>
 
-    <USeparator icon="i-simple-icons-nuxtdotjs" />
+    <USeparator />
 
     <UFooter>
       <template #left>
         <p class="text-sm text-muted">
-          Built with Nuxt UI • © {{ new Date().getFullYear() }}
+          GrubBucket • © {{ new Date().getFullYear() }}
         </p>
       </template>
 
       <template #right>
-        <UButton
-          to="https://github.com/nuxt-ui-templates/starter"
-          target="_blank"
-          icon="i-simple-icons-github"
-          aria-label="GitHub"
-          color="neutral"
-          variant="ghost"
-        />
+        <UColorModeButton />
       </template>
     </UFooter>
   </UApp>

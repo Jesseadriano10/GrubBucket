@@ -1,19 +1,31 @@
+<script setup lang="ts">
+const user = useSupabaseUser()
+</script>
+
 <template>
   <div>
     <UPageHero
-      title="Nuxt Starter Template"
-      description="A production-ready starter template powered by Nuxt UI. Build beautiful, accessible, and performant applications in minutes, not hours."
-      :links="[{
-        label: 'Get started',
-        to: 'https://ui.nuxt.com/docs/getting-started/installation/nuxt',
-        target: '_blank',
+      title="Where should we eat? 🎰"
+      description="Can't decide on a restaurant? Create a group with friends, build your bucket list of places to try, and spin the wheel to pick your next adventure!"
+      :links="user ? [{
+        label: 'Go to Dashboard',
+        to: '/dashboard',
         trailingIcon: 'i-lucide-arrow-right',
         size: 'xl'
       }, {
-        label: 'Use this template',
-        to: 'https://github.com/nuxt-ui-templates/starter',
-        target: '_blank',
-        icon: 'i-simple-icons-github',
+        label: 'My Groups',
+        to: '/groups',
+        size: 'xl',
+        color: 'neutral',
+        variant: 'subtle'
+      }] : [{
+        label: 'Get Started Free',
+        to: '/login?tab=signup',
+        trailingIcon: 'i-lucide-arrow-right',
+        size: 'xl'
+      }, {
+        label: 'Sign In',
+        to: '/login',
         size: 'xl',
         color: 'neutral',
         variant: 'subtle'
@@ -22,53 +34,50 @@
 
     <UPageSection
       id="features"
-      title="Everything you need to build modern Nuxt apps"
-      description="Start with a solid foundation. This template includes all the essentials for building production-ready applications with Nuxt UI's powerful component system."
+      title="How GrubBucket Works"
+      description="From creating your group to picking your next meal, here's how to get started."
       :features="[{
-        icon: 'i-lucide-rocket',
-        title: 'Production-ready from day one',
-        description: 'Pre-configured with TypeScript, ESLint, Tailwind CSS, and all the best practices. Focus on building features, not setting up tooling.'
+        icon: 'i-lucide-users',
+        title: 'Create or Join a Group',
+        description: 'Start a group for your friend circle, family, or coworkers. Share an invite code and everyone can join in seconds.'
       }, {
-        icon: 'i-lucide-palette',
-        title: 'Beautiful by default',
-        description: 'Leveraging Nuxt UI\'s design system with automatic dark mode, consistent spacing, and polished components that look great out of the box.'
+        icon: 'i-lucide-search',
+        title: 'Build Your Bucket List',
+        description: 'Search for restaurants by location and add them to your group\'s bucket list. Everyone can contribute their favorites.'
       }, {
-        icon: 'i-lucide-zap',
-        title: 'Lightning fast',
-        description: 'Optimized for performance with SSR/SSG support, automatic code splitting, and edge-ready deployment. Your users will love the speed.'
+        icon: 'i-lucide-dices',
+        title: 'Spin to Decide',
+        description: 'Can\'t agree? Let fate decide! Spin the wheel and get a random pick from your bucket list. No more endless debates.'
       }, {
-        icon: 'i-lucide-blocks',
-        title: '100+ components included',
-        description: 'Access Nuxt UI\'s comprehensive component library. From forms to navigation, everything is accessible, responsive, and customizable.'
+        icon: 'i-lucide-map-pin',
+        title: 'Location-Aware',
+        description: 'Filter your bucket list by distance. Find places near you or plan ahead for a specific area.'
       }, {
-        icon: 'i-lucide-code-2',
-        title: 'Developer experience first',
-        description: 'Auto-imports, hot module replacement, and TypeScript support. Write less boilerplate and ship more features.'
+        icon: 'i-lucide-history',
+        title: 'Track Your Adventures',
+        description: 'Keep a history of everywhere your group has been. Rate your experiences and build memories together.'
       }, {
-        icon: 'i-lucide-shield-check',
-        title: 'Built for scale',
-        description: 'Enterprise-ready architecture with proper error handling, SEO optimization, and security best practices built-in.'
+        icon: 'i-lucide-share-2',
+        title: 'Share the Fun',
+        description: 'Invite friends with a simple code. The more people contribute, the better your bucket list becomes.'
       }]"
     />
 
     <UPageSection>
       <UPageCTA
-        title="Ready to build your next Nuxt app?"
-        description="Join thousands of developers building with Nuxt and Nuxt UI. Get this template and start shipping today."
+        title="Ready to end the 'Where should we eat?' debate?"
+        description="Create your first group and start building your restaurant bucket list today. It's free!"
         variant="subtle"
-        :links="[{
-          label: 'Start building',
-          to: 'https://ui.nuxt.com/docs/getting-started/installation/nuxt',
-          target: '_blank',
+        :links="user ? [{
+          label: 'Create a Group',
+          to: '/groups/create',
+          trailingIcon: 'i-lucide-plus',
+          color: 'neutral'
+        }] : [{
+          label: 'Sign Up Free',
+          to: '/login?tab=signup',
           trailingIcon: 'i-lucide-arrow-right',
           color: 'neutral'
-        }, {
-          label: 'View on GitHub',
-          to: 'https://github.com/nuxt-ui-templates/starter',
-          target: '_blank',
-          icon: 'i-simple-icons-github',
-          color: 'neutral',
-          variant: 'outline'
         }]"
       />
     </UPageSection>

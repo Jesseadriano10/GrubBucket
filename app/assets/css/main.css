@@ -2,17 +2,41 @@
 @import "@nuxt/ui";
 
 @theme static {
-  --font-sans: 'Public Sans', sans-serif;
+  --font-sans: 'Quicksand', sans-serif;
 
-  --color-green-50: #EFFDF5;
-  --color-green-100: #D9FBE8;
-  --color-green-200: #B3F5D1;
-  --color-green-300: #75EDAE;
-  --color-green-400: #00DC82;
-  --color-green-500: #00C16A;
-  --color-green-600: #00A155;
-  --color-green-700: #007F45;
-  --color-green-800: #016538;
-  --color-green-900: #0A5331;
-  --color-green-950: #052E16;
+  /* Pastel Lavender Color Palette */
+  --color-pastel-lavender-50: #F3F0F3;
+  --color-pastel-lavender-100: #D4C8D5;
+  --color-pastel-lavender-200: #B39EB5;
+  --color-pastel-lavender-300: #907892;
+  --color-pastel-lavender-400: #68566A;
+  --color-pastel-lavender-500: #433744;
+  --color-pastel-lavender-600: #211A22;
+
+  /* Pastel Mint Color Palette */
+  --coolor-pastel-mint-50: #E4F5EA;
+  --color-pastel-mint-100: #B3DCC2;
+  --color-pastel-mint-200: #91B39E;
+  --color-pastel-mint-300: #718C7B;
+  --color-pastel-mint-400: #52665A;
+  --color-pastel-mint-500: #35433B;
+  --color-pastel-mint-600: #1B231E;
+
+  /** Pastel Peach Color Palette */
+  --color-pastel-peach-50: #FFF1E6;
+  --color-pastel-peach-100: #FFD8B5;
+  --color-pastel-peach-200: #FFBB8A;
+  --color-pastel-peach-300: #FF9E61;
+  --color-pastel-peach-400: #FF7F3A;
+  --color-pastel-peach-500: #FF5E14;
+  --color-pastel-peach-600: #CC4A10;
+
+  /* Pastel Sand Color Palette */
+  --color-pastel-sand-50: #DDDBC1;
+  --color-pastel-sand-100: #B5B39E;
+  --color-pastel-sand-200: #8F8D7C;
+  --color-pastel-sand-300: #6A695C;
+  --color-pastel-sand-400: #47463D;
+  --color-pastel-sand-500: #272721;
+  --color-pastel-sand-600: #11110E;
 }
